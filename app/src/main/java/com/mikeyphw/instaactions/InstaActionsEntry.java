@@ -30,6 +30,39 @@ public final class InstaActionsEntry extends XposedModule {
     private volatile int d07Installed, d07Failed, d07Attempted, d07ResolveMisses;
     private static final int D07_MAX_DATA_HOOKS = 3;
 
+    /** IG459 preparation is independent of the historical D04 and D07 observers. */
+    static void requestRca03(Activity activity,boolean retry) {
+        InstaActionsEntry module=live;
+        if(module==null||activity==null||!ModuleConstants.TARGET_PACKAGE.equals(activity.getPackageName())||!R1CRCA03Runtime.shouldRequest(retry))return;
+        try {
+            android.content.pm.PackageInfo info=activity.getPackageManager().getPackageInfo(ModuleConstants.TARGET_PACKAGE,0);
+            R1CRCA03Runtime.request(info.versionName,info.getLongVersionCode(),activity.getApplicationInfo().sourceDir,
+                module.d07Loader,module::installRca03,retry);
+        }catch(Throwable ignored){ /* preparation is optional and cannot affect Instagram */ }
+    }
+    private void installRca03(Method method,R1CRCA03Runtime.Kind kind,String id) {
+        final int arguments=method.getParameterCount();
+        final boolean isStatic=java.lang.reflect.Modifier.isStatic(method.getModifiers());
+        hook(method).setId(id).setExceptionMode(XposedInterface.ExceptionMode.PROTECTIVE)
+            .intercept(chain -> {
+                R1CRCA03Runtime.Call call=null;Object receiver=null,a0=null,a1=null;
+                try {
+                    if(arguments>0)a0=chain.getArg(0);
+                    if(arguments>1)a1=chain.getArg(1);
+                    receiver=isStatic?null:chain.getThisObject();
+                    call=R1CRCA03Runtime.before(kind,receiver,a0,a1);
+                }catch(Throwable ignored){ /* never obstruct the original call */ }
+                Object original=null;boolean success=false;
+                try {original=chain.proceed();success=true;return original;}
+                finally {try {R1CRCA03Runtime.after(call,original,success,receiver,a0);}
+                    catch(Throwable ignored){ /* never change original result or exception */ }}
+            });
+        if(kind==R1CRCA03Runtime.Kind.REELS){
+            try{R1CRCA03Runtime.note("reels-deoptimization",deoptimize(method)?"REQUEST_SUCCEEDED":"UNAVAILABLE");}
+            catch(Throwable ignored){R1CRCA03Runtime.note("reels-deoptimization","UNAVAILABLE");}
+        }
+    }
+
     static void requestD07(Activity activity) {
         InstaActionsEntry module = live;
         if (module == null || activity == null ||

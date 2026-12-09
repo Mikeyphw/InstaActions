@@ -40,10 +40,10 @@ final class R1CD12AndroidBridge implements Application.ActivityLifecycleCallback
         }
     }
     @Override public void onActivityPaused(Activity activity) {
-        if(target(activity))R1CD12AccountLifecycle.lifecyclePaused();
+        if(target(activity)){R1CD12AccountLifecycle.lifecyclePaused();try { R1CRCA01Fab.onLeaving(activity); } catch(Throwable ignored) { }}
     }
     @Override public void onActivityDestroyed(Activity activity) {
-        if(target(activity))R1CD12AccountLifecycle.lifecycleDestroyed();
+        if(target(activity)){R1CD12AccountLifecycle.lifecycleDestroyed();try { R1CRCA01Fab.onLeaving(activity); } catch(Throwable ignored) { }}
     }
     @Override public void onActivityCreated(Activity activity,Bundle state) { }
     @Override public void onActivityStarted(Activity activity) { }

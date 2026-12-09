@@ -212,5 +212,11 @@
   "rca02_server_origin_verified": false,
   "rca02_media_identity_across_accounts_verified": false,
   "rca02_device_acceptance": "NOT_RUN",
-  "rca02_hosted_ci_qualified": false
+  "rca02_hosted_ci_qualified": false,
+  "rca03_source_implemented": true,
+  "rca03_mode": "EXACT_IG459_PASSIVE_A1_B_A2",
+  "rca03_actions_enabled": false,
+  "rca03_server_origin_verified": false,
+  "rca03_device_acceptance": "NOT_RUN",
+  "rca03_hosted_ci_qualified": false
 }

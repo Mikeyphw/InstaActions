@@ -29,6 +29,8 @@ final class R1CRCA01Fab {
     private static int phase;
     private static final String[] NATIVE_SNAPSHOT=new String[3];
     private final WeakReference<Activity> activity;
+    private final boolean ig459;
+    private Button next459;
     private FrameLayout host;
     private Button chip;
     private ScrollView panel;
@@ -38,7 +40,13 @@ final class R1CRCA01Fab {
     private boolean detached;
     private int retries;
     private static final long[] RETRY_DELAYS={140L,420L,1000L};
-    private R1CRCA01Fab(Activity owner) { activity=new WeakReference<>(owner); }
+    private R1CRCA01Fab(Activity owner) {
+        activity=new WeakReference<>(owner);
+        boolean version=false;
+        try {version=R1CRCA03Bindings.VERSION.equals(owner.getPackageManager().getPackageInfo(ModuleConstants.TARGET_PACKAGE,0).versionName);}
+        catch(Throwable ignored) { }
+        ig459=version;
+    }
 
     private int dp(int n) {
         Activity a=activity.get();
@@ -68,7 +76,7 @@ final class R1CRCA01Fab {
         }
         if(current!=null && current.activity.get()==owner){current.detach();current=null;}
     }
-    static String attachStatus(){return current!=null && current.healthy()?"RCA02_DIAGNOSTIC_FAB_ATTACHED":"RCA02_FAB_NOT_ATTACHED";}
+    static String attachStatus(){return current!=null && current.healthy()?current.ig459?"RCA03_DIAGNOSTIC_FAB_ATTACHED":"RCA02_DIAGNOSTIC_FAB_ATTACHED":"DIAGNOSTIC_FAB_NOT_ATTACHED";}
     private boolean healthy(){return !detached && host!=null && chip!=null && chip.getParent()==host;}
     private void scheduleRetry(){
         if(detached || retries>=RETRY_DELAYS.length)return;
@@ -91,27 +99,32 @@ final class R1CRCA01Fab {
             if(!(content instanceof FrameLayout)){last="No safe FrameLayout host";scheduleRetry();return;}
             host=(FrameLayout)content;
             chip=new Button(a);
-            chip.setText("RCA02");chip.setAllCaps(false);chip.setTextColor(FG);
+            chip.setText("RCA02");if(ig459)chip.setText("RCA03");chip.setAllCaps(false);chip.setTextColor(FG);
             chip.setBackgroundColor(BG);chip.setElevation(dp(9));
             FrameLayout.LayoutParams cp=new FrameLayout.LayoutParams(dp(92),dp(52),Gravity.BOTTOM|Gravity.END);
             cp.setMargins(dp(12),dp(12),dp(12),dp(98));
             host.addView(chip,cp);
             chip.setOnClickListener(v->{
-                if(panel==null)createPanel();
-                if(panel!=null){panel.setVisibility(panel.getVisibility()==View.VISIBLE?View.GONE:View.VISIBLE);refresh();}
+                boolean first=panel==null;
+                if(first)createPanel();
+                if(panel!=null){panel.setVisibility(first||panel.getVisibility()!=View.VISIBLE?View.VISIBLE:View.GONE);refresh();}
             });
             ticker=new Runnable() {
                 @Override public void run(){
                     if(detached || current!=R1CRCA01Fab.this || !healthy())return;
                     Activity currentActivity=activity.get();
-                    if(currentActivity!=null)InstaActionsEntry.requestD07(currentActivity);
+                    if(currentActivity!=null){
+                        if(ig459)InstaActionsEntry.requestRca03(currentActivity,false);
+                        else InstaActionsEntry.requestD07(currentActivity);
+                    }
                     if(R1CD07Recovery.isEnabled())R1CD07Recovery.off("RCA02 read-only enforcement");
                     refresh();
                     MAIN.postDelayed(this,1000L);
                 }
             };
             MAIN.post(ticker);
-            android.util.Log.i("INA_RCA02","INA_RCA02_FAB_ATTACHED old_fab=disabled actions=off");
+            if(ig459)android.util.Log.i("INA_RCA03","INA_RCA03_FAB_ATTACHED actions=off");
+            else android.util.Log.i("INA_RCA02","INA_RCA02_FAB_ATTACHED old_fab=disabled actions=off");
         }catch(Throwable failure){last="Attach failed: "+failure.getClass().getSimpleName();detach();}
     }
     private TextView text(LinearLayout parent,String value,int size) {
@@ -119,11 +132,11 @@ final class R1CRCA01Fab {
         tv.setText(value);tv.setTextColor(FG);tv.setTextSize(size);
         tv.setPadding(dp(8),dp(6),dp(8),dp(6));parent.addView(tv);return tv;
     }
-    private void action(LinearLayout parent,String caption,Runnable perform) {
+    private Button action(LinearLayout parent,String caption,Runnable perform) {
         Activity a=activity.get();Button b=new Button(a);b.setText(caption);
         b.setAllCaps(false);b.setTextColor(FG);b.setBackgroundColor(0xff31475f);
         LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,dp(49));lp.bottomMargin=dp(5);
-        parent.addView(b,lp);b.setOnClickListener(v->{perform.run();refresh();});
+        parent.addView(b,lp);b.setOnClickListener(v->{perform.run();refresh();});return b;
     }
     private void beginPass(int pass,int newPhase){
         if(!R1CD07GateTrace.ready()){last="Original Repost hooks not ready; browse Reels, then retry";return;}
@@ -156,6 +169,7 @@ final class R1CRCA01Fab {
         pp.setMargins(dp(8),dp(8),dp(9),dp(155));
         LinearLayout body=new LinearLayout(a);body.setOrientation(LinearLayout.VERTICAL);
         body.setPadding(dp(8),dp(8),dp(8),dp(8));panel.addView(body);
+        if(ig459){create459Panel(a,body);host.addView(panel,pp);return;}
         text(body,"RCA02 · Repost field provenance",17).setTextColor(ACCENT);
         text(body,"READ ONLY · A1/B/A2 are manually selected, not verified account IDs. Use the SAME public Reel. No Repost override.",12);
         summary=text(body,"",12);
@@ -208,6 +222,57 @@ final class R1CRCA01Fab {
         action(body,"Close diagnostics",()->panel.setVisibility(View.GONE));
         host.addView(panel,pp);
     }
+    private void create459Panel(Activity a,LinearLayout body){
+        text(body,"RCA03 · IG459 Repost diagnostics",17).setTextColor(ACCENT);
+        text(body,"A1 → B → A2. Use the same public Reel. Account labels are manual. All actions and overrides OFF.",12);
+        summary=text(body,"",12);
+        next459=action(body,"Start A1",()->{
+            R1CRCA03Capture capture=R1CRCA03Runtime.CAPTURE;
+            switch(capture.stage()){
+                case A1_READY:case B_READY:case A2_READY:last=capture.start(R1CRCA03Runtime.ready());
+                    if(capture.active()>=0)panel.setVisibility(View.GONE);break;
+                case A1_LIVE:case B_LIVE:case A2_LIVE:last=capture.stop();break;
+                case B_SWITCH:case A2_SWITCH:last=capture.confirmSwitch();break;
+                case COMPLETE:last="Comparison complete. Copy the report or reset.";break;
+            }
+        });
+        action(body,"Retry hook preparation",()->{InstaActionsEntry.requestRca03(a,true);last=R1CRCA03Runtime.status();});
+        action(body,"Discard active pass and retry",()->new android.app.AlertDialog.Builder(a)
+            .setTitle("Discard only the active pass?").setNegativeButton("Cancel",null)
+            .setPositiveButton("Discard",(dialog,which)->{last=R1CRCA03Runtime.CAPTURE.discard();refresh();}).show());
+        action(body,"Copy RCA03 A1/B/A2 report",()->{
+            ClipboardManager cm=(ClipboardManager)a.getSystemService(Context.CLIPBOARD_SERVICE);
+            if(cm==null){last="Clipboard unavailable";return;}
+            try{cm.setPrimaryClip(ClipData.newPlainText("RCA03 read-only report",R1CRCA03Runtime.coverage()+"\n"+R1CRCA03Runtime.CAPTURE.report()));last="Report copied by explicit press";}
+            catch(Throwable failed){last="Clipboard failed; samples retained";}
+        });
+        action(body,"Show observer coverage",()->new android.app.AlertDialog.Builder(a).setTitle("Exact IG459 observer coverage")
+            .setMessage(R1CRCA03Runtime.coverage()).setPositiveButton("Close",null).show());
+        action(body,"Reset all three passes",()->new android.app.AlertDialog.Builder(a)
+            .setTitle("Erase all A1/B/A2 observations?").setNegativeButton("Cancel",null)
+            .setPositiveButton("Reset",(dialog,which)->{R1CD07Recovery.off("RCA03 reset");R1CRCA03Runtime.CAPTURE.reset();last="All passes cleared";refresh();}).show());
+        action(body,"Close diagnostics",()->panel.setVisibility(View.GONE));
+    }
+    private void refresh459(){
+        R1CRCA03Capture capture=R1CRCA03Runtime.CAPTURE;
+        R1CRCA03Capture.Stage step=capture.stage();
+        String caption;
+        switch(step){
+            case A1_READY:caption="Start A1 · affected account";break;
+            case A1_LIVE:caption="Stop A1";break;
+            case B_SWITCH:caption="Confirm manual switch to B";break;
+            case B_READY:caption="Start B · working account";break;
+            case B_LIVE:caption="Stop B";break;
+            case A2_SWITCH:caption="Confirm manual return to A";break;
+            case A2_READY:caption="Start A2 · affected account";break;
+            case A2_LIVE:caption="Stop A2";break;
+            default:caption="Comparison complete";
+        }
+        next459.setText(caption);next459.setEnabled(step!=R1CRCA03Capture.Stage.COMPLETE);
+        summary.setText("Stage: "+step+"\n"+R1CRCA03Runtime.status()+"\nReels samples A1 / B / A2: "+
+            capture.count(0,R1CRCA03Capture.Site.REELS_UI)+" / "+capture.count(1,R1CRCA03Capture.Site.REELS_UI)+" / "+capture.count(2,R1CRCA03Capture.Site.REELS_UI)+
+            "\nIf no samples, swipe through Reels; no automatic account identity.\n"+last);
+    }
     private static String report(){
         StringBuilder out=new StringBuilder(R1CRCA02LineageLedger.report());
         String[] pass={"A1","B","A2"};
@@ -222,6 +287,7 @@ final class R1CRCA01Fab {
     }
     private void refresh(){
         if(summary==null)return;
+        if(ig459){refresh459();return;}
         String[] stages={"IDLE","A1 RECORDING","A1 STOPPED","B SWITCH CONFIRMED",
             "B RECORDING","B STOPPED","A2 RETURN CONFIRMED","A2 RECORDING","A1/B/A2 COMPLETE"};
         summary.setText("Stage: "+stages[Math.min(phase,stages.length-1)]+
@@ -239,6 +305,6 @@ final class R1CRCA01Fab {
             if(panel!=null && panel.getParent()==host)host.removeView(panel);
             if(chip!=null && chip.getParent()==host)host.removeView(chip);
         }
-        panel=null;chip=null;summary=null;host=null;
+        panel=null;chip=null;summary=null;next459=null;host=null;
     }
 }

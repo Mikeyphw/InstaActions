@@ -70,7 +70,14 @@ public final class MainActivity extends Activity {
         });
         setContentView(scroll);
 
-        add(root, "InstaActions · RCA02", 25, WHITE, true);
+        boolean ig459=R1CRCA03Bindings.VERSION.equals(installedVersion(ModuleConstants.TARGET_PACKAGE));
+        if(ig459){
+            add(root,"InstaActions · RCA03",25,WHITE,true);
+            LinearLayout guide=card("IG459 · A1 → B → A2");
+            add(guide,"Only the exact supplied Instagram 459 APK is admitted. Open the RCA03 chip and wait for core preparation. Optional observer failures are listed separately.",14,DETAIL,false);
+            add(guide,"Start A1 → browse the same public Reel → Stop A1 → switch to B and confirm → Start B → Stop B → switch to A and confirm → Start A2 → Stop A2 → Copy report. Empty passes cannot advance. All actions remain OFF.",14,WHITE,false);
+            add(guide,"Keep InstaEclipse enabled; turn off old Repost recovery. Captures are volatile; copy before restarting. Device acceptance pending.",14,AMBER,false);
+        } else add(root, "InstaActions · RCA02", 25, WHITE, true);
         add(root, "Current mode: read-only Repost model provenance", 16, BLUE, true);
         LinearLayout rca02Guide=card("RCA02 · A1 → B → A2 · active diagnostics");
         add(rca02Guide, "The ONLY in-Instagram FAB is RCA02. The old Repost enabling panel is disabled. Native eligibility remains untouched.", 15, WHITE, true);
@@ -78,6 +85,8 @@ public final class MainActivity extends Activity {
         add(rca02Guide, "RCA02 categorizes two IG455 setter caller methods, matches Media getter/setter only on the same weakly held object, and records missing-data versus false-predicate Repost UI paths. This does NOT prove server rollout, same Reel or account identities.", 14, AMBER, false);
         add(rca02Guide, "Turn off InstaTaskManager Repost recovery; keep InstaEclipse scope unchanged. Use only exact approved Instagram 455 APKs. Never activate old Repost overrides.", 14, DETAIL, false);
         add(rca02Guide, "Physical RCA02 acceptance: NOT RUN. Use the explicit Copy button in Instagram; reports are not accessible from this separate app process.", 13, AMBER, false);
+
+        if(ig459)rca02Guide.setVisibility(View.GONE);
 
         LinearLayout pickerGuide=card("NEW · One diagnostic at a time");
         add(pickerGuide, "Open IA → choose a diagnostic. Passive overview runs automatically; active modes require Begin.", 15, WHITE, true);
@@ -87,8 +96,8 @@ public final class MainActivity extends Activity {
         add(pickerGuide, "Account-change diagnostic now combines the existing opaque UserSession reference signal with independent Android Activity lifecycle and new-intent dispatch events. Neither proves account identity; missing callbacks mean NOT VERIFIED.",14,DETAIL,false);
 
         LinearLayout status = card("What is ready?");
-        add(status, "RCA02 SOURCE PRESENT · A1/B/A2 DEVICE ACCEPTANCE PENDING", 14, GREEN, true);
-        add(status, "RCA01 field-origin A/B evidence was captured on device; RCA02 first-writer provenance and A1/B/A2 have not been physically qualified. Repost recovery stays OFF.", 14, DETAIL, false);
+        add(status, ig459?"RCA03 IG459 SOURCE · DEVICE ACCEPTANCE PENDING":"RCA02 SOURCE PRESENT · A1/B/A2 DEVICE ACCEPTANCE PENDING", 14, GREEN, true);
+        if(!ig459)add(status, "RCA01 field-origin A/B evidence was captured on device; RCA02 first-writer provenance and A1/B/A2 have not been physically qualified. Repost recovery stays OFF.", 14, DETAIL, false);
         add(status, "Instagram: " + installedVersion(ModuleConstants.TARGET_PACKAGE), 14, WHITE, false);
         add(status, "InstaEclipse: " + installedVersion("ps.reso.instaeclipse"), 14, WHITE, false);
         add(status, "Vector / LSPosed module enabled: NOT VERIFIED from this screen", 13, AMBER, false);
@@ -96,7 +105,7 @@ public final class MainActivity extends Activity {
         // D20: user-controlled, app-private policy. This does NOT bypass the
         // native Repost/D04 exact-build checks, only the floating FAB's version gate.
         LinearLayout fabGateCard=card("FAB visibility · Instagram version override");
-        add(fabGateCard,"The IA button normally requires Instagram 455.0.0.8.72. If Instagram updated, enable this to TRY showing the diagnostic FAB anyway. This does NOT enable Repost, DexKit native actions or unqualified hooks.",14,AMBER,false);
+        add(fabGateCard,"For IG459, RCA03 requires the exact supplied APK. The historical IA version gate refers to Instagram 455.0.0.8.72. If Instagram updated, enable this to TRY showing the diagnostic FAB anyway. This does NOT enable Repost, DexKit native actions or unqualified hooks.",14,AMBER,false);
         Switch fabVersionOverride=new Switch(this);
         fabVersionOverride.setText("Ignore Instagram version for FAB (UI only)");
         fabVersionOverride.setTextColor(WHITE);
@@ -119,7 +128,7 @@ public final class MainActivity extends Activity {
             }
             versionOverrideStatus.setText(enabled?
                 "Enabled · return to Instagram to try IA diagnostics FAB; native recovery OFF":
-                "Disabled · exact Instagram 455 gate restored on next Activity resume");
+                "Disabled · historical exact Instagram 455 gate restored on next Activity resume");
         });
         add(fabGateCard,"If it still doesn't appear, verify Vector scope and use Copy FAB logs. Changing this setting cannot load a missing Vector hook. Restart Instagram if needed.",13,DETAIL,false);
 

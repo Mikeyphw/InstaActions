@@ -350,3 +350,7 @@ remain NOT QUALIFIED. D13 physical acceptance and hosted CI are NOT RUN at sourc
 - The method reads `X.07EF.A08:ClipsViewerConfig` and `ClipsViewerConfig.A00:ClipsViewerSource`; D14 passively classifies enum *code categories* in the original D04 observer, with no second hook or option-list writes.
 - `CLIPS_TAB`, `FEED_TIMELINE`, `REEL_FEED_TIMELINE` categories are native source *hints observed when the menu builder fires*, not a continuous screen detector or verified entry route. Account identity and selected visible Media remain unverified.
 - Preserve D11 HF03 + D12 HF04 + D13 automatic view hints, original 90s/64 and foreground/4096 Repost safeguards, and ALL R0–R8 objectives. See `docs/R1C_D14_HF06_INSTAECLIPSE_IG455_AUDIT.md`.
+
+### RCA03 — IG459 exact-APK rebase and independent A1/B/A2 flow
+
+Source stage replaces the active RCA02 diagnostic route for Instagram 459.0.0.0.54 only. The old exact IG455 route remains historical. RCA03 independently attests the installed base, observes original Reels UI selector 1 and the separately scoped eligibility/configuration/model paths, and admits a new pass without requiring the old D04 menu or old D07 hooks. Three generation-bound banks, explicit switch confirmation, empty-pass refusal and pass-local discard prevent A1/A2 mixing. All native actions remain OFF. See `docs/RCA03_IG459_ABA_REBASE.md`. Hosted CI and device acceptance are NOT RUN; no R2+ action milestone or identity proof is implied.

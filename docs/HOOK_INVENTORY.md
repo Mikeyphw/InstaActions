@@ -37,3 +37,6 @@ assessed with InstaEclipse enabled before R2.
 | media identity | no hook installed | none | no collection | UNAVAILABLE |
 
 Classifiers emit only enum/score logs; no resource IDs, content or media identifiers are logged. Verify on real device before elevating candidate labels to trusted context.
+
+## IG459 RCA03 source-bound observers
+See `RCA03_IG459_ABA_REBASE.md` and `../config/rca03-ig459-inventory.json` for exact descriptors, per-method hashes and static evidence. Only exact APK attestation admits the IG459 runtime; Reels core is independent of old menu and optional observers. Device callbacks NOT RUN. All action hooks OFF.
