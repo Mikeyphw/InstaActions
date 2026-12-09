@@ -48,7 +48,7 @@ public final class MainActivity extends Activity {
         });
         setContentView(scroll);
         title("InstaActions", 26);
-        label("R1B  •  Read-only context telemetry", 14, 0xffa5b4fc);
+        label("R1C CLEAN01  •  Read-only context telemetry", 14, 0xffa5b4fc);
         section("Installation");
         label("Instagram: " + installedVersion(ModuleConstants.TARGET_PACKAGE), 16, Color.WHITE);
         label("InstaEclipse: " + installedVersion("ps.reso.instaeclipse"), 16, Color.WHITE);
@@ -70,6 +70,9 @@ public final class MainActivity extends Activity {
         label("Actions: OFF. Context identity: NOT VERIFIED.", 14, 0xfffbbf24);
         label("Look for INA_R1B_CONTEXT in logcat after navigating Instagram.",
                 14, Color.LTGRAY);
+        section("IG459 viewer candidates");
+        label("Exact Instagram 459.0.0.0.54 APK only. Other versions retain R1B screen hints.", 14, Color.WHITE);
+        label("Look for INA_R1C_CLEAN in logcat. Viewer candidates are not media identity.", 14, Color.LTGRAY);
         section("Device acceptance");
         label("1. Install this APK and enable only Instagram in Vector.", 15, Color.WHITE);
         label("2. Keep InstaEclipse enabled and force-stop Instagram.", 15, Color.WHITE);

@@ -3,8 +3,8 @@
 A private, standalone Android Xposed module for **personal** Instagram shortcuts,
 designed to coexist with [InstaEclipse](https://github.com/ReSo7200/InstaEclipse).
 
-**Status: R1 read-only probe source prepared; R1 hosted CI and device acceptance pending.**
-No Instagram action hooks, UI injection, DMs, comments or repost modifications exist yet. R1 adds only a transparent Activity lifecycle interceptor and bounded background DexKit discovery.
+**Status: R1C-CLEAN01 — clean independent viewer diagnostics.**
+R1B screen detection remains available. IG459 adds two exact-build, read-only viewer observers. No action dispatch, account-feature experiments, injected FAB, or restoration controls are included. Actual media identity and device acceptance remain unverified.
 
 ## Architecture and compatibility
 
@@ -40,7 +40,7 @@ Independent from Meta, Instagram and InstaEclipse. Not a general mass-automation
 ## R1 read-only discovery
 
 - R1 probes five **candidate** method/class markers from InstaEclipse upstream with DexKit 2.0.3.
-- The only installed runtime interceptor observes `Activity.onResume`, preserves the original return and exceptions, and schedules a low-priority worker.
+- The R1A discovery route observes `Activity.onResume`, preserves the original return and exceptions, and schedules a low-priority worker.
 - **Only exact** Instagram versions 451.0.0.20.80 and 453.0.0.0.56 qualify; unknown builds do nothing.
 - Probe results are diagnostic hints, not verified method mappings or detected media identities. No username, media ID, DM, URL or payload is logged.
 - Use `adb -s localhost:5555 logcat -d -s INA_R1:I '*:S'` for device proof.
@@ -49,9 +49,14 @@ Independent from Meta, Instagram and InstaEclipse. Not a general mass-automation
 ## R1B read-only surface observation
 
 R1A hosted CI passed at `ea635eb`. R1B adds bounded, throttled UI-resource
-observation on qualified Instagram versions only. It logs **candidate** screen
+observation as read-only screen hints, including newer Instagram versions. It logs **candidate** screen
 transitions (Reels, Stories, Posts, Unknown) without reading text, media IDs,
 usernames or messages. It installs no Instagram-internal action hook and does
 not change InstaEclipse UI. Run `adb -s localhost:5555 logcat -d -s INA_R1B:I "*:S"`
-for observations. **Media identity remains unavailable**, and R1B is incomplete
-until actual device observations establish reliable surface detection.
+for observations. **Media identity remains unavailable**, and R1B screen detection was accepted separately on the historical merged baseline.
+
+## R1C clean continuation
+
+See [R1C-CLEAN01](docs/R1C_CLEAN01.md) for the exact IG459 binding inventory,
+clean upgrade, test scope and limitations. The old draft remains historical;
+new work starts from merged R1B rather than replaying experimental code.

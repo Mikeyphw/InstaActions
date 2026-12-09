@@ -67,6 +67,28 @@ public final class InstaActionsEntry extends XposedModule {
         }
         final ApplicationInfo target = param.getApplicationInfo();
         final String targetApk = target == null ? null : target.sourceDir;
+        final ClassLoader instagramLoader = param.getClassLoader();
+        final R1CCleanViewerObserver.Installer viewers = new R1CCleanViewerObserver.Installer() {
+            @Override public void reels(Method method, java.lang.reflect.Field pager,
+                    java.lang.reflect.Field current) throws Throwable {
+                hook(method).intercept(chain -> {
+                    R1CCleanViewerObserver.PageSample sample = R1CCleanViewerObserver.beforePage(
+                            chain.getThisObject(), pager, current);
+                    Object result = chain.proceed();
+                    R1CCleanViewerObserver.afterPage(sample, chain.getThisObject(),
+                            chain.getArg(0), result, pager, current);
+                    return result;
+                });
+            }
+            @Override public void stories(Method method) throws Throwable {
+                hook(method).intercept(chain -> {
+                    long token = R1CCleanViewerObserver.beforeStory();
+                    Object result = chain.proceed();
+                    R1CCleanViewerObserver.afterStory(token, chain.getArg(0), chain.getArg(1));
+                    return result;
+                });
+            }
+        };
         diagnostic("INA_DIAG_TARGET_APK_PRESENT value="
                 + (targetApk != null && !targetApk.isEmpty()));
         try {
@@ -85,6 +107,8 @@ public final class InstaActionsEntry extends XposedModule {
                                     targetApk, moduleNativeLibDir);
                         } finally {
                             R1BContextMonitor.resumed((Activity) owner);
+                            R1CCleanViewerObserver.resumed((Activity) owner, targetApk,
+                                    instagramLoader, viewers);
                         }
                     }
                 } catch (Throwable diagnosticFailure) {
@@ -99,7 +123,10 @@ public final class InstaActionsEntry extends XposedModule {
                     Object result = chain.proceed();
                     try {
                         Object owner = chain.getThisObject();
-                        if (owner instanceof Activity) R1BContextMonitor.paused((Activity) owner);
+                        if (owner instanceof Activity) {
+                            R1CCleanViewerObserver.paused((Activity) owner);
+                            R1BContextMonitor.paused((Activity) owner);
+                        }
                     } catch (Throwable diagnosticFailure) {
                         diagnostic("INA_DIAG_DETACH_CALLBACK_FAILED type="
                                 + diagnosticFailure.getClass().getSimpleName());
