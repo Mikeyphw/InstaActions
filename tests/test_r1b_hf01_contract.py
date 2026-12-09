@@ -1,6 +1,5 @@
-from pathlib import Path
-import re
 import unittest
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 JAVA = ROOT / 'app/src/main/java/com/mikeyphw/instaactions/InstaActionsEntry.java'
@@ -33,8 +32,8 @@ class R1BRuntimeDiagnosticsContract(unittest.TestCase):
 
     def test_bumped_version_and_diagnostics_doc(self):
         gradle = (ROOT/'app/build.gradle').read_text()
-        self.assertIn('versionCode 8',gradle)
-        self.assertIn("versionName '0.3.5-r1b-hf05'",gradle)
+        self.assertIn('versionCode 22',gradle)
+        self.assertIn("versionName '0.6.0-r1c-clean01'",gradle)
         doc = (ROOT/'docs/R1B_HF01_RUNTIME.md').read_text()
         for key in ('INA_DIAG_MODULE_LOADED', 'INA_DIAG_PACKAGE_READY',
                     'INA_DIAG_HOOKS_INSTALLED', 'INA_DIAG_FIRST_ACTIVITY_RESUMED'):

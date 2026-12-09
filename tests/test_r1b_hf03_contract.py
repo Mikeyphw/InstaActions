@@ -1,5 +1,5 @@
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 JAVA=ROOT/'app/src/main/java/com/mikeyphw/instaactions'
@@ -34,8 +34,8 @@ class R1BHF03VersionSeparation(unittest.TestCase):
         self.assertIn('ui.removeCallbacks(sampler)',src)
     def test_provenance(self):
         src=(ROOT/'app/build.gradle').read_text()
-        self.assertIn('versionCode 8',src)
-        self.assertIn("versionName '0.3.5-r1b-hf05'",src)
+        self.assertIn('versionCode 22',src)
+        self.assertIn("versionName '0.6.0-r1c-clean01'",src)
         doc=(ROOT/'docs/R1B_HF03_VERSION_GATE.md').read_text()
         self.assertIn('497d7b4d4e896bf25338d4668ebb67387c3d6468',doc)
         self.assertIn('provisional',doc)

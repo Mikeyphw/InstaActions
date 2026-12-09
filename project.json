@@ -13,9 +13,12 @@
   "r0_android_project_implemented": true,
   "private_personal_use": true,
   "ci_android_workflow": "android-r0.yml",
-  "module_version": "0.2.0-r1",
+  "module_version": "0.6.0-r1c-clean01",
   "r1_readonly_hook_discovery_implemented": true,
   "r1_device_acceptance": "NOT_RUN",
   "r1b_readonly_context_source": true,
-  "r1b_media_identity_verified": false
+  "r1b_media_identity_verified": false,
+  "r1c_clean_viewer_observers": true,
+  "r1c_media_identity_verified": false,
+  "r1c_device_acceptance": "NOT_RUN"
 }

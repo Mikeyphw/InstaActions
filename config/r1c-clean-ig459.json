@@ -1,0 +1,74 @@
+{
+  "apk_sha256": "373badf9a5c4c21968778a233ba590c5e2d240389c97c56de0ae563bc9c44846",
+  "apk_size": 258786583,
+  "dex_count": 32,
+  "fields": [
+    [
+      "LX/09Tw;",
+      "A0H",
+      "Landroidx/viewpager2/widget/ViewPager2;"
+    ],
+    [
+      "Landroidx/viewpager2/widget/ViewPager2;",
+      "A00",
+      "I"
+    ]
+  ],
+  "methods": [
+    {
+      "access": 17,
+      "code_sha256": "839124d4cf094132f87f5178e42771138aa95127efb60d2aae3025a57ba91ca3",
+      "dex": "classes5.dex",
+      "signature": [
+        "LX/09Tw;",
+        "BbI",
+        "",
+        "I"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "26657a521896be86024a0943233d21336a330450f604635ea62ab44bae9eaa1b",
+      "dex": "classes5.dex",
+      "signature": [
+        "LX/09Tw;",
+        "BcL",
+        "",
+        "Landroid/view/View;"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "16ff29b9778a1ce78966574712614e14b4cce4fab5f8199832e0a50c9dffd8af",
+      "dex": "classes5.dex",
+      "signature": [
+        "LX/09Tw;",
+        "Dz0",
+        "I",
+        "Landroid/view/View;"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "15095f380ae395a42e32d4ada51f21a348d8d2055750c0801625968397118828",
+      "dex": "classes6.dex",
+      "signature": [
+        "Linstagram/features/stories/fragment/ReelViewerFragment;",
+        "BbJ",
+        "",
+        "Lcom/instagram/model/reels/ReelItem;"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "d8e86e5cd464a21be04456dbf052a1b7381c5ec26efd18bb3f2d4c551394a64e",
+      "dex": "classes6.dex",
+      "signature": [
+        "Linstagram/features/stories/fragment/ReelViewerFragment;",
+        "FOC",
+        "Lcom/instagram/model/reels/ReelItem;LX/0aA7;",
+        "V"
+      ]
+    }
+  ]
+}
