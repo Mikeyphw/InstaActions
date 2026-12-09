@@ -37,6 +37,20 @@ class CleanContract(unittest.TestCase):
             self.assertIn(marker, source)
         self.assertLess(source.index('R1CCleanBuild.attest(apk)'), source.index('installer.reels'))
 
+    def test_reflection_receiver_is_not_a_constant_dex_type(self):
+        source = (JAVA / 'R1CCleanViewerObserver.java').read_text()
+        resolver = (JAVA / 'R1CCleanReflection.java').read_text()
+        self.assertNotIn('.getDeclaredMethod(', source)
+        self.assertNotIn('.getDeclaredField(', source)
+        for call in ('method(owner, "Dz0", int.class)',
+                     'method(owner, "FOC", item, context)',
+                     'field(owner, "A0H")', 'field(pagerClass, "A00")'):
+            self.assertIn('R1CCleanReflection.' + call, source)
+        self.assertIn('return owner.getDeclaredMethod(name, parameters);', resolver)
+        self.assertIn('return owner.getDeclaredField(name);', resolver)
+        self.assertNotIn('Class.forName', resolver)
+        self.assertNotIn('SuppressLint', source + resolver)
+
     def test_source_contains_no_retired_implementation(self):
         source = '\n'.join(p.read_text() for p in JAVA.glob('*.java'))
         for marker in ('R1CRCA', 'R1CD07', 'R1CD09', 'R1CD10', 'repost_recovery',

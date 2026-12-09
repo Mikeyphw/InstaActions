@@ -75,9 +75,9 @@ final class R1CCleanViewerObserver {
         try {
             Class<?> owner = Class.forName("X.09Tw", false, loader);
             Class<?> pagerClass = Class.forName(PAGER, false, loader);
-            Method method = owner.getDeclaredMethod("Dz0", int.class);
-            Field pager = owner.getDeclaredField("A0H");
-            Field current = pagerClass.getDeclaredField("A00");
+            Method method = R1CCleanReflection.method(owner, "Dz0", int.class);
+            Field pager = R1CCleanReflection.field(owner, "A0H");
+            Field current = R1CCleanReflection.field(pagerClass, "A00");
             if (method.getReturnType() != View.class || Modifier.isStatic(method.getModifiers())
                     || pager.getType() != pagerClass || current.getType() != int.class
                     || Modifier.isStatic(pager.getModifiers()) || Modifier.isStatic(current.getModifiers())
@@ -91,7 +91,7 @@ final class R1CCleanViewerObserver {
             Class<?> owner = Class.forName("instagram.features.stories.fragment.ReelViewerFragment", false, loader);
             Class<?> item = Class.forName("com.instagram.model.reels.ReelItem", false, loader);
             Class<?> context = Class.forName("X.0aA7", false, loader);
-            Method method = owner.getDeclaredMethod("FOC", item, context);
+            Method method = R1CCleanReflection.method(owner, "FOC", item, context);
             if (method.getReturnType() != void.class || Modifier.isStatic(method.getModifiers()))
                 throw new ReflectiveOperationException();
             installer.stories(method);

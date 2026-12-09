@@ -9,7 +9,39 @@ public final class R1CCleanSmoke {
         if (!value) throw new AssertionError("assertion " + (count + 1));
         count++;
     }
+    private static class Parent {
+        @SuppressWarnings("unused") private void inherited() { }
+    }
+    private static final class LookupFixture extends Parent {
+        private int value;
+        private int exact(int argument) { return value + argument; }
+        private String exact(String argument) { return argument; }
+    }
+    private static void checkReflection() throws Exception {
+        Class<?> owner = LookupFixture.class;
+        java.lang.reflect.Method method = R1CCleanReflection.method(owner, "exact", int.class);
+        check(method.equals(owner.getDeclaredMethod("exact", int.class)));
+        check(method.getReturnType() == int.class);
+        check(R1CCleanReflection.method(owner, "exact", String.class).getReturnType() == String.class);
+        java.lang.reflect.Field field = R1CCleanReflection.field(owner, "value");
+        check(field.equals(owner.getDeclaredField("value")));
+        check(field.getType() == int.class);
+        check(java.lang.reflect.Modifier.isPrivate(field.getModifiers()));
+        try {
+            R1CCleanReflection.method(owner, "exact", long.class);
+            throw new AssertionError("wrong descriptor admitted");
+        } catch (NoSuchMethodException expected) { check(true); }
+        try {
+            R1CCleanReflection.method(owner, "inherited");
+            throw new AssertionError("inherited member admitted");
+        } catch (NoSuchMethodException expected) { check(true); }
+        try {
+            R1CCleanReflection.field(owner, "missing");
+            throw new AssertionError("missing field admitted");
+        } catch (NoSuchFieldException expected) { check(true); }
+    }
     public static void main(String[] args) throws Exception {
+        checkReflection();
         check(R1CCleanBuild.metadataMatches("459.0.0.0.54", 386505943L, 258786583L));
         check(!R1CCleanBuild.metadataMatches("459.0.0.0.55", 386505943L, 258786583L));
         check(!R1CCleanBuild.metadataMatches(null, 386505943L, 258786583L));
