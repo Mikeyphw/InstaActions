@@ -15,3 +15,6 @@ The initial 451 baseline is InstaEclipse's documented tested version, **not** ev
 ## Evidence fields
 
 Date, APK version/package, APK SHA-256, module version/commit, Vector version, InstaEclipse version, test action, expected result, actual result, crash/ANR check, CI run URL, result `PASS/FAIL/NOT_RUN/UNSUPPORTED`.
+
+## IG459 RCA03
+`459.0.0.0.54` (`386505943`), exact SHA-256 `373badf9a5c4c21968778a233ba590c5e2d240389c97c56de0ae563bc9c44846`: source-backed passive diagnostic rebase only; hosted build and device acceptance NOT RUN. Same version with different bytes is refused. Historical IG455 support is unchanged except shared FAB lifecycle/first-click handling.

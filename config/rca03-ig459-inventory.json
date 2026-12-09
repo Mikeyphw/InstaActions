@@ -1,0 +1,498 @@
+{
+  "apk_sha256": "373badf9a5c4c21968778a233ba590c5e2d240389c97c56de0ae563bc9c44846",
+  "cache_write_sites": [
+    {
+      "dex": "classes.dex",
+      "method": [
+        "LX/06za;",
+        "A08",
+        "LX/06za;[I",
+        "V"
+      ],
+      "offset": 11377
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "LX/07ff;",
+        "A1f",
+        "LX/01cU;LX/06zk;",
+        "V"
+      ],
+      "offset": 5979
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "LX/07gd;",
+        "A00",
+        "[Ljava/lang/Object;",
+        "Ljava/lang/Object;"
+      ],
+      "offset": 1521
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "LX/07gd;",
+        "A0Z",
+        "Lcom/instagram/common/session/UserSession;LX/06za;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/util/Map;II",
+        "V"
+      ],
+      "offset": 1784
+    },
+    {
+      "dex": "classes6.dex",
+      "method": [
+        "LX/096G;",
+        "A01",
+        "LX/096G;",
+        "Ljava/lang/Object;"
+      ],
+      "offset": 1354
+    }
+  ],
+  "config_owners": [
+    "X.02ly",
+    "X.02ql",
+    "X.02tA",
+    "X.06xN",
+    "X.080m",
+    "X.0V55"
+  ],
+  "data_owners": [
+    "X.005P",
+    "X.005R",
+    "X.02kd",
+    "X.02li",
+    "X.03IY",
+    "X.03ds",
+    "X.047L",
+    "X.048J",
+    "X.06a2",
+    "X.06za",
+    "X.06zk",
+    "X.071z",
+    "X.07Uj",
+    "X.07Um",
+    "X.08PE",
+    "X.0AXV",
+    "X.0JuH",
+    "X.0NsB",
+    "X.0NsD",
+    "X.0NsE",
+    "com.facebook.graphql.modelutil.TypeModelGraphQLData",
+    "com.facebook.graphservice.modelutil.GraphServicesData",
+    "com.instagram.model.mediasize.ExtendedImageUrl"
+  ],
+  "dex_count": 32,
+  "methods": [
+    {
+      "access": 4113,
+      "code_sha256": "144fc50bb44cdccf8ed2ebee15665cf623e74e6ff46f72b0392f6bc83d5dad9b",
+      "dex": "classes4.dex",
+      "signature": [
+        "LX/005P;",
+        "CmZ",
+        "I",
+        "Ljava/lang/Boolean;"
+      ]
+    },
+    {
+      "access": 4113,
+      "code_sha256": "144fc50bb44cdccf8ed2ebee15665cf623e74e6ff46f72b0392f6bc83d5dad9b",
+      "dex": "classes4.dex",
+      "signature": [
+        "LX/005R;",
+        "CmZ",
+        "I",
+        "Ljava/lang/Boolean;"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "699eeb73072c9fc9c00ef63bbe1ab134a9927534b1908f779f932b01e35c24b6",
+      "dex": "classes3.dex",
+      "signature": [
+        "LX/01EA;",
+        "A02",
+        "LX/0Nfo;LX/00k0;LX/0IBA;LX/05Jz;LX/01Eg;",
+        "LX/05Kx;"
+      ]
+    },
+    {
+      "access": 4113,
+      "code_sha256": "70288be1dffec5522e668628b17315ca8499687d2b8f354f63032024b1d4fbee",
+      "dex": "classes.dex",
+      "signature": [
+        "LX/02kd;",
+        "CmZ",
+        "I",
+        "Ljava/lang/Boolean;"
+      ]
+    },
+    {
+      "access": 4113,
+      "code_sha256": "7f34fc785dd9a269d0d30bc0b300770580500e8f3edd5cf05b9c34b68c2083ee",
+      "dex": "classes.dex",
+      "signature": [
+        "LX/02li;",
+        "CmZ",
+        "I",
+        "Ljava/lang/Boolean;"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "20da92e1ff22f6de19614573b921b514ad622ce476b20acd4727bb9681947a58",
+      "dex": "classes.dex",
+      "signature": [
+        "LX/02ly;",
+        "BDO",
+        "J",
+        "Z"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "8391030a64831cc40fdabf3821feb1764a7572afbfaa9b82af588620a4f56169",
+      "dex": "classes.dex",
+      "signature": [
+        "LX/02ql;",
+        "BDO",
+        "J",
+        "Z"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "dca121839829d1a8014d6986a3fc2e4583a50e1aa83545ba93d133d57eaf07b4",
+      "dex": "classes.dex",
+      "signature": [
+        "LX/02tA;",
+        "BDO",
+        "J",
+        "Z"
+      ]
+    },
+    {
+      "access": 4113,
+      "code_sha256": "5afbf537f3ddc2aa9e5a9284a2dffcafd9728c3e884694ef910250056bf29c41",
+      "dex": "classes5.dex",
+      "signature": [
+        "LX/03IY;",
+        "CmZ",
+        "I",
+        "Ljava/lang/Boolean;"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "e9ebe908ee7efe1c20000d8153a835a3b9a38c82c1ffbb6bfacaefcdfda27d4e",
+      "dex": "classes.dex",
+      "signature": [
+        "LX/03ds;",
+        "CmZ",
+        "I",
+        "Ljava/lang/Boolean;"
+      ]
+    },
+    {
+      "access": 4113,
+      "code_sha256": "d3466bfc338f293052972e0de0cb9797e59ce296ede47d890af7eca5e7f9267d",
+      "dex": "classes7.dex",
+      "signature": [
+        "LX/047L;",
+        "CmZ",
+        "I",
+        "Ljava/lang/Boolean;"
+      ]
+    },
+    {
+      "access": 4113,
+      "code_sha256": "145ad9023c97307f932b188da55796e9525c8160aabda21897c8d6d77bbde514",
+      "dex": "classes6.dex",
+      "signature": [
+        "LX/048J;",
+        "CmZ",
+        "I",
+        "Ljava/lang/Boolean;"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "d0a00cd96906cdcda7f35e2ff1d85a348b01195f67fad9fafe9e3691cb758927",
+      "dex": "classes.dex",
+      "signature": [
+        "LX/06a2;",
+        "CmZ",
+        "I",
+        "Ljava/lang/Boolean;"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "36ba083114035a440fb3bae745cf4527f41a57dc6e4c6498b2303fdbcbb101b1",
+      "dex": "classes3.dex",
+      "signature": [
+        "LX/06xN;",
+        "BDO",
+        "J",
+        "Z"
+      ]
+    },
+    {
+      "access": 25,
+      "code_sha256": "1aac1d5276d4002026e51a73f7375ebacce15b508a11f59777c8fb9d448ea060",
+      "dex": "classes.dex",
+      "signature": [
+        "LX/06za;",
+        "A08",
+        "LX/06za;[I",
+        "V"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "9ee0461c12e16349b4667a4e76df9de4d029f991ff43498484d60deb3a14ac71",
+      "dex": "classes.dex",
+      "signature": [
+        "LX/06za;",
+        "Bwj",
+        "I",
+        "Ljava/lang/Object;"
+      ]
+    },
+    {
+      "access": 4113,
+      "code_sha256": "a8209e2f0be073c2ec4a58ba3f6914f6cdac9538ecac756ed3c6a7820d213d7b",
+      "dex": "classes.dex",
+      "signature": [
+        "LX/06za;",
+        "CmZ",
+        "I",
+        "Ljava/lang/Boolean;"
+      ]
+    },
+    {
+      "access": 4113,
+      "code_sha256": "db3fd3685da6b822ffe292dd8118b3f44c5b71162be0173a8852f3350a37f089",
+      "dex": "classes.dex",
+      "signature": [
+        "LX/06zk;",
+        "CmZ",
+        "I",
+        "Ljava/lang/Boolean;"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "3791d36196db336ca7e0841cd2a3661391d07c837cc33872e1d1d2683590a683",
+      "dex": "classes3.dex",
+      "signature": [
+        "LX/071z;",
+        "CmZ",
+        "I",
+        "Ljava/lang/Boolean;"
+      ]
+    },
+    {
+      "access": 4113,
+      "code_sha256": "2e89346bf2e2e44dd9d809a3916c3cf68ba9baae32112cf1c1c673d39a314349",
+      "dex": "classes3.dex",
+      "signature": [
+        "LX/07Uj;",
+        "CmZ",
+        "I",
+        "Ljava/lang/Boolean;"
+      ]
+    },
+    {
+      "access": 4113,
+      "code_sha256": "2e89346bf2e2e44dd9d809a3916c3cf68ba9baae32112cf1c1c673d39a314349",
+      "dex": "classes3.dex",
+      "signature": [
+        "LX/07Um;",
+        "CmZ",
+        "I",
+        "Ljava/lang/Boolean;"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "b1e32c43404530a8d95d8d2817debcc09bc30c731a7c2f7e9ac60c551c15cca0",
+      "dex": "classes5.dex",
+      "signature": [
+        "LX/080m;",
+        "BDO",
+        "J",
+        "Z"
+      ]
+    },
+    {
+      "access": 4113,
+      "code_sha256": "fabf6a069398b2a30748989016f2d8a298ed1ca38e4ca7bcbb140ef57537004e",
+      "dex": "classes4.dex",
+      "signature": [
+        "LX/08PE;",
+        "CmZ",
+        "I",
+        "Ljava/lang/Boolean;"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "16ff29b9778a1ce78966574712614e14b4cce4fab5f8199832e0a50c9dffd8af",
+      "dex": "classes5.dex",
+      "signature": [
+        "LX/09Tw;",
+        "Dz0",
+        "I",
+        "Landroid/view/View;"
+      ]
+    },
+    {
+      "access": 18,
+      "code_sha256": "ae1f2116b9bd31ca4315149f152ce4760d9b568cbd0e6ebde58265a6c199bc91",
+      "dex": "classes5.dex",
+      "signature": [
+        "LX/0A5C;",
+        "A07",
+        "LX/04eU;LX/0MGz;",
+        "Ljava/util/ArrayList;"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "3b368bf566c486b5daedacc5decfc4f24318f1beed85e516dafcc464c2671266",
+      "dex": "classes6.dex",
+      "signature": [
+        "LX/0AXV;",
+        "CmZ",
+        "I",
+        "Ljava/lang/Boolean;"
+      ]
+    },
+    {
+      "access": 25,
+      "code_sha256": "700f24eb7fc6dddb6ab93eabc71a980df03fd8624bba8f7c63d66d6ba77abfe5",
+      "dex": "classes8.dex",
+      "signature": [
+        "LX/0DvZ;",
+        "A02",
+        "Lcom/instagram/common/session/UserSession;",
+        "Z"
+      ]
+    },
+    {
+      "access": 4177,
+      "code_sha256": "325ef72ee551b54f3bd6f28aaa511746d5db8e8f5ee9af53287eebee691204ea",
+      "dex": "classes5.dex",
+      "signature": [
+        "LX/0JNk;",
+        "invoke",
+        "",
+        "Ljava/lang/Object;"
+      ]
+    },
+    {
+      "access": 4113,
+      "code_sha256": "145ad9023c97307f932b188da55796e9525c8160aabda21897c8d6d77bbde514",
+      "dex": "classes6.dex",
+      "signature": [
+        "LX/0JuH;",
+        "CmZ",
+        "I",
+        "Ljava/lang/Boolean;"
+      ]
+    },
+    {
+      "access": 4113,
+      "code_sha256": "fbfc04ae3934565dff88c65f32aaae8fff746b53417af5e91437c1a8fedaa08a",
+      "dex": "classes6.dex",
+      "signature": [
+        "LX/0NsB;",
+        "CmZ",
+        "I",
+        "Ljava/lang/Boolean;"
+      ]
+    },
+    {
+      "access": 4113,
+      "code_sha256": "fe07b1b97803fcd6081d4ec352c0590ebac413c2d24ad6f5dfe9bbecc0398ddd",
+      "dex": "classes6.dex",
+      "signature": [
+        "LX/0NsD;",
+        "CmZ",
+        "I",
+        "Ljava/lang/Boolean;"
+      ]
+    },
+    {
+      "access": 4113,
+      "code_sha256": "f32a56e30e1c315f57051e3e9a3ebcf7e0da2a9033557d7d9f8cd48cf389d89f",
+      "dex": "classes6.dex",
+      "signature": [
+        "LX/0NsE;",
+        "CmZ",
+        "I",
+        "Ljava/lang/Boolean;"
+      ]
+    },
+    {
+      "access": 4177,
+      "code_sha256": "95f790c23ecf28568b765e5a6aaa4b997ef2921785e86a557115c42f357950b9",
+      "dex": "classes21.dex",
+      "signature": [
+        "LX/0SR3;",
+        "invoke",
+        "",
+        "Ljava/lang/Object;"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "f40df8d1537c8b4cfd107f5bd4bb075be7c47fc658a03ea0b127a9227c3ce0d5",
+      "dex": "classes24.dex",
+      "signature": [
+        "LX/0V55;",
+        "BDO",
+        "J",
+        "Z"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "44203b58ac6d722b99b62838e0825d14445e751ce438544ba15def716ad6f23b",
+      "dex": "classes.dex",
+      "signature": [
+        "Lcom/facebook/graphql/modelutil/TypeModelGraphQLData;",
+        "CmZ",
+        "I",
+        "Ljava/lang/Boolean;"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "ae2dfc0396b32486579ae694aa90ed3d4eefe16e7237b5d46894e5062ed9b53d",
+      "dex": "classes31.dex",
+      "signature": [
+        "Lcom/facebook/graphservice/modelutil/GraphServicesData;",
+        "CmZ",
+        "I",
+        "Ljava/lang/Boolean;"
+      ]
+    },
+    {
+      "access": 4113,
+      "code_sha256": "acbf08272724c26a042786a4a1bff879d9055b87ac1688ab7fc1d53c2283df01",
+      "dex": "classes.dex",
+      "signature": [
+        "Lcom/instagram/model/mediasize/ExtendedImageUrl;",
+        "CmZ",
+        "I",
+        "Ljava/lang/Boolean;"
+      ]
+    }
+  ]
+}
