@@ -74,7 +74,12 @@ public final class InstaActionsEntry extends XposedModule {
                 hook(method).intercept(chain -> {
                     R1CCleanViewerObserver.PageSample sample = R1CCleanViewerObserver.beforePage(
                             chain.getThisObject(), pager, current);
-                    Object result = chain.proceed();
+                    Object result;
+                    try { result = chain.proceed(); }
+                    catch (Throwable failure) {
+                        R1CCleanViewerObserver.invalidateReel(sample);
+                        throw failure;
+                    }
                     R1CCleanViewerObserver.afterPage(sample, chain.getThisObject(),
                             chain.getArg(0), result, pager, current);
                     return result;
@@ -82,9 +87,28 @@ public final class InstaActionsEntry extends XposedModule {
             }
             @Override public void stories(Method method) throws Throwable {
                 hook(method).intercept(chain -> {
-                    long token = R1CCleanViewerObserver.beforeStory();
-                    Object result = chain.proceed();
-                    R1CCleanViewerObserver.afterStory(token, chain.getArg(0), chain.getArg(1));
+                    R1CCleanViewerObserver.StorySample sample = R1CCleanViewerObserver.beforeStory(
+                            chain.getThisObject(), chain.getArg(0));
+                    Object storyContext = chain.getArg(1);
+                    boolean completed = false;
+                    try {
+                        Object result = chain.proceed();
+                        completed = true;
+                        return result;
+                    } finally {
+                        R1CCleanViewerObserver.afterStory(sample, storyContext, completed);
+                    }
+                });
+            }
+            @Override public void storyActive(Method method) throws Throwable {
+                hook(method).intercept(chain -> {
+                    Object result;
+                    try { result = chain.proceed(); }
+                    catch (Throwable failure) {
+                        R1CCleanViewerObserver.storyActive(chain.getThisObject(), null);
+                        throw failure;
+                    }
+                    R1CCleanViewerObserver.storyActive(chain.getThisObject(), result);
                     return result;
                 });
             }

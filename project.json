@@ -13,7 +13,7 @@
   "r0_android_project_implemented": true,
   "private_personal_use": true,
   "ci_android_workflow": "android-r0.yml",
-  "module_version": "0.6.0-r1c-clean01",
+  "module_version": "0.7.0-r1c-mid01",
   "r1_readonly_hook_discovery_implemented": true,
   "r1_device_acceptance": "NOT_RUN",
   "r1b_readonly_context_source": true,

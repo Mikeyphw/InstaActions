@@ -10,6 +10,10 @@ REQUIRED = (
     b"INA_R1C_CLEAN_GATE", b"INA_R1C_CLEAN_VIEWER",
     b"reels_visible_page_candidate", b"story_active_binding_candidate",
     b"media_id=unavailable actions=off",
+    b"Lcom/mikeyphw/instaactions/R1CMediaBindings;",
+    b"Lcom/mikeyphw/instaactions/R1CMediaContext;",
+    b"INA_R1C_MEDIA", b"reels_media_binding", b"stories_media_binding",
+    b"root_model=bound actions=off",
 )
 FORBIDDEN = (
     b"Lcom/mikeyphw/instaactions/R1CD07", b"Lcom/mikeyphw/instaactions/R1CD08",

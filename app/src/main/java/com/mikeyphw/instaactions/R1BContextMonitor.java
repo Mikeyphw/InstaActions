@@ -184,7 +184,10 @@ final class R1BContextMonitor {
             if (!active) return;
             lastSampleMs = SystemClock.uptimeMillis();
             try {
-                if (!decor.isShown()) return;
+                if (!decor.isShown()) {
+                    R1CCleanViewerObserver.navigation(decor, R1BNavigationPolicy.Screen.UNKNOWN);
+                    return;
+                }
                 Set<String> names = new HashSet<>();
                 Map<String, Integer> visibleClasses = new HashMap<>();
                 int visibleNodes = 0;
@@ -280,6 +283,7 @@ final class R1BContextMonitor {
                 R1BNavigationPolicy.Screen candidate = R1BNavigationPolicy.infer(
                         mainActivity, feedTabVisible, feedTabSelected,
                         otherTabSelected, mainFeedBarVisible, truncated, result);
+                R1CCleanViewerObserver.navigation(decor, candidate);
                 R1BNavigationPolicy.Screen confirmed = navigation.accept(candidate, now);
                 int bits = (mainActivity ? 1 : 0) | (feedTabVisible ? 2 : 0)
                         | (feedTabSelected ? 4 : 0) | (otherTabSelected ? 8 : 0)
@@ -304,6 +308,7 @@ final class R1BContextMonitor {
                             + " media_id=unavailable actions=off");
                 }
             } catch (Throwable error) {
+                R1CCleanViewerObserver.navigation(decor, R1BNavigationPolicy.Screen.UNKNOWN);
                 Log.w("INA_R1B", "INA_R1B_SAMPLE_FAILED type="
                         + error.getClass().getSimpleName());
             }

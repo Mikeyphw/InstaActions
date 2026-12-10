@@ -2,12 +2,10 @@ package com.mikeyphw.instaactions;
 
 /** Bounded candidate telemetry only, not a media identity or action gate. */
 final class R1CCleanViewerPolicy {
-    static final int MAX_EVENTS = 64;
-    static final long MIN_INTERVAL_MS = 750L;
+    static final int MAX_EVENTS_PER_SURFACE = 1;
     private long generation;
     private boolean foreground;
-    private int events;
-    private final long[] last = {-1, -1};
+    private final int[] events = {0, 0};
 
     synchronized void resumed() { generation++; foreground = true; }
     synchronized void paused() { generation++; foreground = false; }
@@ -19,13 +17,12 @@ final class R1CCleanViewerPolicy {
                 && samePager && visible && owned;
     }
 
+    /** Initial candidate evidence, once per surface per process. */
     synchronized boolean admit(long token, int surface, long now) {
         if (!foreground || token < 0 || token != generation || surface < 0
-                || surface >= last.length || now < 0 || events >= MAX_EVENTS) return false;
-        if (last[surface] >= 0 && (now < last[surface]
-                || now - last[surface] < MIN_INTERVAL_MS)) return false;
-        last[surface] = now;
-        events++;
+                || surface >= events.length || now < 0
+                || events[surface] >= MAX_EVENTS_PER_SURFACE) return false;
+        events[surface]++;
         return true;
     }
 }

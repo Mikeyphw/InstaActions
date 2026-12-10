@@ -70,16 +70,20 @@ public final class R1CCleanSmoke {
         check(!policy.admit(first, 0, 849));
         check(!policy.admit(first, 0, 99));
         check(policy.admit(first, 1, 100));
-        check(policy.admit(first, 0, 850));
+        check(!policy.admit(first, 0, 850));
         policy.paused();
         check(policy.token() == -1);
         check(!policy.admit(first, 1, 1000));
         policy.resumed(); long second = policy.token();
         check(second != first);
         check(!policy.admit(first, 0, 2000));
-        check(policy.admit(second, 0, 2000));
-        for (int i = 4; i < R1CCleanViewerPolicy.MAX_EVENTS; i++)
-            check(policy.admit(second, 1, 3000 + (i * 1000L)));
+        check(!policy.admit(second, 0, 2000));
+        check(!policy.admit(second, 1, 3000));
+        R1CCleanViewerPolicy isolated = new R1CCleanViewerPolicy();
+        isolated.resumed();
+        check(isolated.admit(isolated.token(), 0, 1));
+        check(!isolated.admit(isolated.token(), 0, 10000));
+        check(isolated.admit(isolated.token(), 1, 10001));
         check(!policy.admit(second, 0, 999999));
         policy.paused(); policy.resumed();
         check(!policy.admit(policy.token(), 0, 1000000));

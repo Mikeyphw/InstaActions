@@ -1,0 +1,188 @@
+{
+  "apk_sha256": "373badf9a5c4c21968778a233ba590c5e2d240389c97c56de0ae563bc9c44846",
+  "apk_size": 258786583,
+  "dex_count": 32,
+  "fields": [
+    [
+      "LX/04eU;",
+      "A0c",
+      "LX/0Nfv;"
+    ],
+    [
+      "LX/04eU;",
+      "A0e",
+      "LX/00i3;"
+    ],
+    [
+      "LX/04eU;",
+      "A0g",
+      "LX/06za;"
+    ],
+    [
+      "LX/04eU;",
+      "A0h",
+      "Lcom/instagram/model/mediatype/MediaType;"
+    ],
+    [
+      "LX/04gm;",
+      "A00",
+      "LX/06n9;"
+    ],
+    [
+      "LX/06n9;",
+      "A00",
+      "I"
+    ],
+    [
+      "LX/06n9;",
+      "A05",
+      "I"
+    ],
+    [
+      "LX/06n9;",
+      "A06",
+      "I"
+    ],
+    [
+      "LX/06n9;",
+      "A0D",
+      "Landroidx/recyclerview/widget/RecyclerView;"
+    ],
+    [
+      "LX/06n9;",
+      "A0I",
+      "Landroid/view/View;"
+    ],
+    [
+      "LX/0Ayv;",
+      "A01",
+      "LX/04eU;"
+    ],
+    [
+      "LX/0Ayv;",
+      "A08",
+      "LX/0RAE;"
+    ],
+    [
+      "LX/0B3o;",
+      "A00",
+      "LX/04eU;"
+    ],
+    [
+      "LX/0B3o;",
+      "A0D",
+      "Landroid/view/View;"
+    ],
+    [
+      "Lcom/instagram/model/reels/ReelItem;",
+      "A1B",
+      "LX/06za;"
+    ],
+    [
+      "Linstagram/features/stories/fragment/ReelViewerFragment;",
+      "mViewRoot",
+      "Lcom/instagram/common/ui/widget/touchinterceptorlayout/TouchInterceptorFrameLayout;"
+    ]
+  ],
+  "methods": [
+    {
+      "access": 17,
+      "code_sha256": "663178f002d315d221ee812ea73a722fb00f58695ed2508adab7d8bd95af6d04",
+      "dex": "classes3.dex",
+      "signature": [
+        "LX/04eU;",
+        "A0K",
+        "",
+        "LX/06za;"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "4a8fbcfc38adc4e0da9a9cc6a042416e52eca3b41b85f1ea83ea6cee022b60d6",
+      "dex": "classes.dex",
+      "signature": [
+        "LX/05xg;",
+        "A0D",
+        "Lcom/instagram/common/session/UserSession;",
+        "Lcom/instagram/model/reels/ReelItem;"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "9c6829e314181d2ba3c118f8938f735da66c43dc8791e2a6bc5dc9f27ed79192",
+      "dex": "classes5.dex",
+      "signature": [
+        "LX/09RN;",
+        "A0i",
+        "LX/0Ayv;",
+        "V"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "20d9a5e29d0f8437cf1dd11dc63e6eb0f3288331d4cd05a6eed0676e96d2bf1a",
+      "dex": "classes5.dex",
+      "signature": [
+        "LX/09RN;",
+        "A0j",
+        "LX/0Ayv;LX/09TM;",
+        "V"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "6e8263546036015c767e140f5f4376944593e3f44240de12d3031c491361418d",
+      "dex": "classes6.dex",
+      "signature": [
+        "Landroidx/recyclerview/widget/RecyclerView;",
+        "A0a",
+        "LX/06n9;",
+        "I"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "b063fc6154642658e268fe422215e426ba610befb5d6413291f924ce065f6a78",
+      "dex": "classes6.dex",
+      "signature": [
+        "Landroidx/recyclerview/widget/RecyclerView;",
+        "A0j",
+        "Landroid/view/View;",
+        "LX/06n9;"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "7a1ac53895786e326a54c9ca97f966962951907813163e6e6f602bd26cbbbfc6",
+      "dex": "classes3.dex",
+      "signature": [
+        "Lcom/instagram/model/reels/ReelItem;",
+        "CWD",
+        "",
+        "LX/06za;"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "15095f380ae395a42e32d4ada51f21a348d8d2055750c0801625968397118828",
+      "dex": "classes6.dex",
+      "signature": [
+        "Linstagram/features/stories/fragment/ReelViewerFragment;",
+        "BbJ",
+        "",
+        "Lcom/instagram/model/reels/ReelItem;"
+      ]
+    },
+    {
+      "access": 17,
+      "code_sha256": "d8e86e5cd464a21be04456dbf052a1b7381c5ec26efd18bb3f2d4c551394a64e",
+      "dex": "classes6.dex",
+      "signature": [
+        "Linstagram/features/stories/fragment/ReelViewerFragment;",
+        "FOC",
+        "Lcom/instagram/model/reels/ReelItem;LX/0aA7;",
+        "V"
+      ]
+    }
+  ]
+}
