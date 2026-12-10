@@ -15,18 +15,23 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/** Exact IG459 passive hooks. No model field access, persistent IDs or actions. */
+/** Exact IG459 passive viewer and bounded model-association observations. */
 final class R1CCleanViewerObserver {
     private static final String TAG = "INA_R1C_CLEAN";
     private static final String PAGER = "androidx.viewpager2.widget.ViewPager2";
     private static final AtomicBoolean STARTED = new AtomicBoolean();
     private static final R1CCleanViewerPolicy POLICY = new R1CCleanViewerPolicy();
+    private static final R1CMediaContext MEDIA = new R1CMediaContext();
+    private static volatile R1CMediaBindings.Reels reelBindings;
+    private static volatile R1CMediaBindings.Stories storyBindings;
+    private static final ThreadLocal<StorySample> STORY_BIND = new ThreadLocal<>();
     // Accessed only on the main looper. No strong activity reference is retained.
     private static WeakReference<Activity> active = new WeakReference<>(null);
 
     interface Installer {
         void reels(Method method, Field pager, Field current) throws Throwable;
         void stories(Method method) throws Throwable;
+        void storyActive(Method method) throws Throwable;
     }
 
     private R1CCleanViewerObserver() { }
@@ -37,6 +42,7 @@ final class R1CCleanViewerObserver {
         if (active.get() != activity) {
             active = new WeakReference<>(activity);
             POLICY.resumed();
+            MEDIA.resumed();
         }
         if (!STARTED.compareAndSet(false, true)) return;
         try {
@@ -62,6 +68,7 @@ final class R1CCleanViewerObserver {
         if (Looper.myLooper() == Looper.getMainLooper() && active.get() == activity) {
             active.clear();
             POLICY.paused();
+            MEDIA.paused();
         }
     }
 
@@ -86,6 +93,10 @@ final class R1CCleanViewerObserver {
             current.setAccessible(true);
             installer.reels(method, pager, current);
             state("PASS", "reels_hook");
+            try {
+                reelBindings = new R1CMediaBindings.Reels(loader);
+                state("PASS", "reels_media_binding");
+            } catch (Throwable failure) { state("REFUSED", "reels_media_binding"); }
         } catch (Throwable failure) { state("REFUSED", "reels_hook"); }
         try {
             Class<?> owner = Class.forName("instagram.features.stories.fragment.ReelViewerFragment", false, loader);
@@ -96,22 +107,35 @@ final class R1CCleanViewerObserver {
                 throw new ReflectiveOperationException();
             installer.stories(method);
             state("PASS", "stories_hook");
+            try {
+                R1CMediaBindings.Stories bindings = new R1CMediaBindings.Stories(loader, owner, item);
+                Method activeItem = R1CCleanReflection.method(owner, "BbJ");
+                if (activeItem.getReturnType() != item || Modifier.isStatic(activeItem.getModifiers()))
+                    throw new ReflectiveOperationException();
+                installer.storyActive(activeItem);
+                storyBindings = bindings;
+                state("PASS", "stories_media_binding");
+            } catch (Throwable failure) { state("REFUSED", "stories_media_binding"); }
         } catch (Throwable failure) { state("REFUSED", "stories_hook"); }
     }
 
     private static Activity foreground() {
         if (Looper.myLooper() != Looper.getMainLooper()) return null;
         Activity activity = active.get();
-        return activity != null && !activity.isFinishing() && !activity.isDestroyed()
-                && activity.hasWindowFocus() ? activity : null;
+        if (activity != null && !activity.isFinishing() && !activity.isDestroyed()
+                && activity.hasWindowFocus()) return activity;
+        MEDIA.navigation(R1CMediaContext.Surface.UNKNOWN);
+        return null;
     }
 
     static final class PageSample {
         final long token;
         final View pager;
         final int position;
-        PageSample(long token, View pager, int position) {
+        final long mediaGeneration;
+        PageSample(long token, View pager, int position, long mediaGeneration) {
             this.token = token; this.pager = pager; this.position = position;
+            this.mediaGeneration = mediaGeneration;
         }
     }
 
@@ -120,7 +144,7 @@ final class R1CCleanViewerObserver {
             if (foreground() == null || owner == null) return null;
             Object value = pager.get(owner);
             if (!(value instanceof View)) return null;
-            return new PageSample(POLICY.token(), (View) value, current.getInt(value));
+            return new PageSample(POLICY.token(), (View) value, current.getInt(value), MEDIA.token());
         } catch (Throwable failure) { return null; }
     }
 
@@ -128,11 +152,12 @@ final class R1CCleanViewerObserver {
             Field pager, Field current) {
         try {
             Activity activity = foreground();
-            if (sample == null || activity == null || !(argument instanceof Integer)
-                    || !(result instanceof View)) return;
+            if (sample == null || activity == null || !(argument instanceof Integer)) return;
+            if ((Integer) argument != sample.position) return; // prefetch is not navigation
+            if (!(result instanceof View)) { invalidateReel(sample); return; }
             View view = (View) result;
             Object after = pager.get(owner);
-            if (after != sample.pager) return;
+            if (after != sample.pager) { invalidateReel(sample); return; }
             int position = current.getInt(after);
             Rect bounds = new Rect();
             boolean visible = sample.pager.isShown() && view.isShown() && view.isAttachedToWindow()
@@ -140,10 +165,25 @@ final class R1CCleanViewerObserver {
             boolean owned = activity.getWindow() != null
                     && view.getRootView() == activity.getWindow().getDecorView().getRootView()
                     && descendant(view, sample.pager);
-            if (R1CCleanViewerPolicy.reelCandidate((Integer) argument, sample.position, position,
-                    true, visible, owned) && POLICY.admit(sample.token, 0, SystemClock.elapsedRealtime()))
+            if (!R1CCleanViewerPolicy.reelCandidate((Integer) argument, sample.position, position,
+                    true, visible, owned)) { invalidateReel(sample); return; }
+            if (POLICY.admit(sample.token, 0, SystemClock.elapsedRealtime()))
                 event("reels_visible_page_candidate");
-        } catch (Throwable failure) { /* Passive observation must not escape into Instagram. */ }
+            R1CMediaBindings.Reels bindings = reelBindings;
+            if (bindings != null) {
+                Object[] bound = bindings.bound(view, position);
+                if (bound == null) {
+                    invalidateReel(sample);
+                } else association(sample.mediaGeneration, R1CMediaContext.Surface.REELS,
+                        view, bound[0], bound[1]);
+            }
+        } catch (Throwable failure) { invalidateReel(sample); }
+    }
+
+    static void invalidateReel(PageSample sample) {
+        if (sample != null && Looper.myLooper() == Looper.getMainLooper()
+                && MEDIA.token() == sample.mediaGeneration && MEDIA.observed() == R1CMediaContext.Surface.REELS)
+            MEDIA.invalidate();
     }
 
     private static boolean descendant(View view, View ancestor) {
@@ -155,17 +195,93 @@ final class R1CCleanViewerObserver {
         return false;
     }
 
-    static long beforeStory() {
-        try { return foreground() == null ? -1 : POLICY.token(); }
-        catch (Throwable failure) { return -1; }
+    static boolean visibleDescendant(View view, View ancestor) {
+        Rect bounds = new Rect();
+        return view.isAttachedToWindow() && view.isShown() && view.getGlobalVisibleRect(bounds)
+                && !bounds.isEmpty() && (view == ancestor || descendant(view, ancestor));
     }
 
-    static void afterStory(long token, Object item, Object context) {
+    static void navigation(View decor, R1BNavigationPolicy.Screen screen) {
         try {
-            if (foreground() != null && item != null && context != null
-                    && POLICY.admit(token, 1, SystemClock.elapsedRealtime()))
+            Activity activity = foreground();
+            if (activity == null || activity.getWindow() == null
+                    || activity.getWindow().getDecorView() != decor) return;
+            R1CMediaContext.Surface surface = screen == R1BNavigationPolicy.Screen.REELS
+                    ? R1CMediaContext.Surface.REELS : screen == R1BNavigationPolicy.Screen.STORY
+                    ? R1CMediaContext.Surface.STORY : R1CMediaContext.Surface.UNKNOWN;
+            MEDIA.navigation(surface);
+            Object anchor = MEDIA.anchor();
+            if (MEDIA.observed() != R1CMediaContext.Surface.UNKNOWN
+                    && (!(anchor instanceof View) || !visibleDescendant((View) anchor, decor)))
+                MEDIA.invalidate();
+        } catch (Throwable failure) {
+            if (Looper.myLooper() == Looper.getMainLooper()) MEDIA.invalidate();
+        }
+    }
+
+    static final class StorySample {
+        final long token, generation;
+        final Object owner, item;
+        final R1CMediaContext.ActiveItem activeItem;
+        StorySample(long token, long generation, Object owner, Object item) {
+            this.token = token; this.generation = generation; this.owner = owner; this.item = item;
+            activeItem = new R1CMediaContext.ActiveItem(item);
+        }
+    }
+
+    static StorySample beforeStory(Object owner, Object item) {
+        try {
+            if (foreground() == null) return null;
+            StorySample existing = STORY_BIND.get();
+            if (existing != null) { existing.activeItem.conflict(); return null; }
+            StorySample sample = new StorySample(POLICY.token(), MEDIA.token(), owner, item);
+            STORY_BIND.set(sample);
+            return sample;
+        } catch (Throwable failure) { return null; }
+    }
+
+    static void storyActive(Object owner, Object item) {
+        try {
+            if (Looper.myLooper() != Looper.getMainLooper()) return;
+            StorySample sample = STORY_BIND.get();
+            if (sample != null) {
+                if (sample.owner != owner) sample.activeItem.conflict();
+                else sample.activeItem.observe(item);
+            }
+        } catch (Throwable failure) { /* No effect on native getter. */ }
+    }
+
+    static void afterStory(StorySample sample, Object context, boolean completed) {
+        if (sample == null) return;
+        try {
+            if (!completed || foreground() == null || sample.item == null || context == null) {
+                invalidateStory(sample); return;
+            }
+            if (POLICY.admit(sample.token, 1, SystemClock.elapsedRealtime()))
                 event("story_active_binding_candidate");
-        } catch (Throwable failure) { /* No effect on the original callback. */ }
+            R1CMediaBindings.Stories bindings = storyBindings;
+            Activity activity = foreground();
+            if (bindings == null || activity == null || activity.getWindow() == null) return;
+            View root = bindings.root(sample.owner);
+            Object media = bindings.media(sample.item);
+            if (sample.activeItem.matches() && root != null && media != null
+                    && visibleDescendant(root, activity.getWindow().getDecorView())) {
+                association(sample.generation, R1CMediaContext.Surface.STORY, root, sample.item, media);
+            } else invalidateStory(sample);
+        } catch (Throwable failure) { invalidateStory(sample); }
+        finally { STORY_BIND.remove(); }
+    }
+
+    private static void invalidateStory(StorySample sample) {
+        if (MEDIA.token() == sample.generation && MEDIA.observed() == R1CMediaContext.Surface.STORY)
+            MEDIA.invalidate();
+    }
+
+    private static void association(long generation, R1CMediaContext.Surface surface,
+            View anchor, Object model, Object media) {
+        long sequence = MEDIA.associate(generation, surface, anchor, model, media);
+        if (sequence > 0) Log.i(TAG, "INA_R1C_MEDIA surface=" + surface
+                + " association_seq=" + sequence + " root_model=bound actions=off");
     }
 
     private static void state(String status, String site) {

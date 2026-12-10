@@ -3,8 +3,8 @@
 A private, standalone Android Xposed module for **personal** Instagram shortcuts,
 designed to coexist with [InstaEclipse](https://github.com/ReSo7200/InstaEclipse).
 
-**Status: R1C-CLEAN01 — clean independent viewer diagnostics.**
-R1B screen detection remains available. IG459 adds two exact-build, read-only viewer observers. No action dispatch, account-feature experiments, injected FAB, or restoration controls are included. Actual media identity and device acceptance remain unverified.
+**Status: R1C-MID01 — exact-build root-media association diagnostics.**
+R1B screen detection remains available. IG459 adds two exact-build, read-only viewer observers. No action dispatch, account-feature experiments, injected FAB, or restoration controls are included. CLEAN01 viewer callbacks were observed on the owner device. MID01 adds strict Reels/Stories root-media association; its runtime identity and device acceptance remain pending. Feed and carousel media are unsupported.
 
 ## Architecture and compatibility
 
@@ -60,3 +60,5 @@ for observations. **Media identity remains unavailable**, and R1B screen detecti
 See [R1C-CLEAN01](docs/R1C_CLEAN01.md) for the exact IG459 binding inventory,
 clean upgrade, test scope and limitations. The old draft remains historical;
 new work starts from merged R1B rather than replaying experimental code.
+
+See [MID01](docs/R1C_MID01.md) for the new exact-build association, privacy and acceptance boundaries.

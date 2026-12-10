@@ -73,9 +73,9 @@ No mass automation, no autonomous engagement, no background comment spam, no acc
 - HF05: separate stable navigation (`HOME_FEED`, `REELS`, `STORY`, `UNKNOWN`) from actual media/viewer inference (`REELS`, `STORY`, `POST`, `UNKNOWN`). Explicit selected Feed tab, main Feed bar, two samples >=1000ms; fail closed on contradictory/truncated signal, invalidate on Activity pause/destroy.
 - Device test successfully observed Feed → Reels → Story → Feed; CI green; PR #3 merged. **Screen recognition is not media ID verification**.
 
-## R1C — Independent media association and context diagnostics [ACTIVE: CLEAN01 SOURCE IMPLEMENTED]
+## R1C — Independent media association and context diagnostics [ACTIVE: MID01 SOURCE IMPLEMENTED]
 
-R1C remains the next acceptance gate, not a completed feature. CLEAN01 implements the clean upgrade and exact-build read-only viewer candidates described in `docs/R1C_CLEAN01.md`; independent media identity remains unverified. Its
+R1C remains the next acceptance gate, not a completed feature. CLEAN01 implements the clean upgrade and exact-build read-only viewer candidates described in `docs/R1C_CLEAN01.md`; CLEAN01-HF01 is merged at `c79c9f46` and the owner confirmed both exact-build viewer callbacks on 2026-12-09; this is not media identity acceptance. MID01 adds exact native root-media binding for organic video Reels and active Stories (see `docs/R1C_MID01.md`). Its
 historical D01–D06 findings are retained, with their original exact-build scope:
 
 - D01 — bounded candidate inventory (IG455, device discovery only); D02/HF01/HF02 — static shape proof; D03 — exact legacy Reels descriptor; D04 — read-only menu callback, 4 Media-typed samples (3 stable Reels, 1 transitional UNKNOWN). None proves visible identity on today's Instagram.
@@ -84,7 +84,7 @@ historical D01–D06 findings are retained, with their original exact-build scop
 - D08C — independent media evidence policy; D12/D13/D14 — useful Android lifecycle invalidation, stable navigation and native entry-source hints. No account identity or feature-eligibility tracking. Revalidate each selected component and retain source/license attribution; never port a feature-specific observer or a guessed signature.
 - D15–D20 — independent FAB attachment, privacy, root/log telemetry, and UI-only version-policy research may be selectively reused only as necessary. Prefer ordinary minimal app diagnostics; no root collection or version override is carried automatically. No assumption that current IG459 or newer builds have validated media bindings.
 
-Next eligible work: hosted/device acceptance of CLEAN01; attest the installed build, establish independent real active view-to-media association for Reels, Feed and Stories, and only then design the R2 FAB/action panel. All action hooks stay
+Next eligible work: MID01 hosted/device acceptance, test same-item versus changed-item association, then independently prove Feed and carousel child bindings before the corresponding R2 FAB/action routes. All action hooks stay
 OFF until the corresponding independent identity and action gates pass.
 Keep InstaEclipse compatibility; no automatic scope changes. Native source
 qualification, exact hosted CI, physical acceptance and release remain separate.
